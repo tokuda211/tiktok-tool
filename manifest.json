@@ -1,0 +1,172 @@
+{
+    "ban":  "2.0.1",
+    "ngay":  "2026-12-27 15:47",
+    "ghi_chu":  "Keyframe: đọc clip bằng CPU mạnh, hết cảnh máy chọn nhầm card đồ họa phụ; nhật ký ghi rõ đang chạy card hay CPU, mỗi khâu mất bao lâu. Thêm nút AI viết tên mới, đổi nhiều tốc độ trong 1 clip. Tải video: lọc theo lượt xem từ … đến …, nút Làm mới danh sách, tự hiện ngày đăng. Tên file chỉ còn tên clip, không còn mã phía sau. Phân tích kênh: tìm video gốc trên YouTube từ clip TikTok. Viral TikTok: thêm Thái Lan, Indonesia.",
+    "file":  [
+                 {
+                     "p":  "TiktokTool.exe",
+                     "sha":  "d1fbdea369640355ef2b939e47cd964e372a3b31314ddd4a43a6cc11573b54e6",
+                     "co":  718848
+                 },
+                 {
+                     "p":  "cai-thanh-phan.ps1",
+                     "sha":  "8e44d89c896ae65b38f5c8dcf69d79c02bf95bf6c402f3e48ac56562c7e88787",
+                     "co":  4069
+                 },
+                 {
+                     "p":  "HUONG-DAN.txt",
+                     "sha":  "ac74d7d001b12c9ca0a2b0f4d9010a4550a1d8c1c8edec80a9e47d4e873ecf4f",
+                     "co":  9153
+                 },
+                 {
+                     "p":  "tools/capcut.py",
+                     "sha":  "da8b45313cdd5526c8ea31e826536cf1a7c658b0af530d6604d30fcbc7239829",
+                     "co":  3249
+                 },
+                 {
+                     "p":  "tools/chu_de.py",
+                     "sha":  "8c8841bb04c9f568b8e3124546730644d669a64606eaa7b23aa21e8fb9ec5c73",
+                     "co":  11266
+                 },
+                 {
+                     "p":  "tools/dat_ten.py",
+                     "sha":  "bd9c06f3657514e57eb2c4bcb97f8832513c0206aaaa50d0740bc564756672f7",
+                     "co":  4900
+                 },
+                 {
+                     "p":  "tools/deepseek.py",
+                     "sha":  "1129cd28edb0598017fe3dbec9279c2484510ad8e65ef3cf3873975c53cd0fcf",
+                     "co":  3960
+                 },
+                 {
+                     "p":  "tools/dung.py",
+                     "sha":  "b5bdb8c135431047beef2064d36b9718e4047f53b2053c31108b87efb7a2d0de",
+                     "co":  12608
+                 },
+                 {
+                     "p":  "tools/dung_mau.py",
+                     "sha":  "cb40bf1e01f9b7ec9e5207bd5844fd7a5c22e09187b17ebae3130d88c274408c",
+                     "co":  43986
+                 },
+                 {
+                     "p":  "tools/gemini.py",
+                     "sha":  "df4417c421f31635284ae7b72203c7a99f29e0d7018e05fb8a60c553badc0e84",
+                     "co":  9397
+                 },
+                 {
+                     "p":  "tools/gemini2.py",
+                     "sha":  "864792c04b94abbae9116c18fbfe6a192ce9308f5362cf6dee20efff6095b8a1",
+                     "co":  14674
+                 },
+                 {
+                     "p":  "tools/kenh.py",
+                     "sha":  "aa9237d3c3d20d75d879874bc9d56bd8c9cb172ce9aa8a03e701201fe2995164",
+                     "co":  20854
+                 },
+                 {
+                     "p":  "tools/keyframe.py",
+                     "sha":  "4ad33b900ad2baac6e6f24a986302a73d2e3816922fbea2390f59a1138a59b2a",
+                     "co":  50762
+                 },
+                 {
+                     "p":  "tools/loc-ban1.py",
+                     "sha":  "83825cc45a813e66155ca034269511fcda5db37899e5939066dc5a5e5dd62b15",
+                     "co":  10679
+                 },
+                 {
+                     "p":  "tools/loc-ban2.py",
+                     "sha":  "62b77c7e9bffaadafb4d1b9805832f08dccd72bd03c1172550cbe5c87ca671b7",
+                     "co":  27457
+                 },
+                 {
+                     "p":  "tools/loc.py",
+                     "sha":  "d57198e11ec8ccf1ef210caafdddbb6ac0a35c682ebe63eeed1141abebfc2841",
+                     "co":  33744
+                 },
+                 {
+                     "p":  "tools/nghe.py",
+                     "sha":  "f6eab0da330b7cb0dbafde230a89ed9209567585b0b1e40cf701584738ad646e",
+                     "co":  7398
+                 },
+                 {
+                     "p":  "tools/nghe_chu.py",
+                     "sha":  "2c18e4f7956a11e8678ed5b7df74b4a66745dc2d8c14a45933d3ff133b63b8ab",
+                     "co":  7261
+                 },
+                 {
+                     "p":  "tools/reaction.py",
+                     "sha":  "af4bcd9e1a4ed4d0e37faae09df00bfca5a5f963690f7493ed0f2e1269597530",
+                     "co":  47222
+                 },
+                 {
+                     "p":  "tools/rut_mau.py",
+                     "sha":  "bc9b53bc3ba95864187f4f837edf5caa37cf9665e57278ef2fb76b59d6a3c176",
+                     "co":  1808
+                 },
+                 {
+                     "p":  "tools/tach_vu.py",
+                     "sha":  "93b1f4d84ede4da8894da2e532ca64b9a70cf3a607821094343ff8e072b9d785",
+                     "co":  6674
+                 },
+                 {
+                     "p":  "tools/tim_goc.py",
+                     "sha":  "f8f03674a768b6d224f7b4ccd9abda271ff65e21ff7f9c6b794859f2942aab11",
+                     "co":  39579
+                 },
+                 {
+                     "p":  "tools/viral.py",
+                     "sha":  "b0fd9abab801f189eb31e0489c183abf410fa4697a3a7fe87c9dfadb8fc5f6c9",
+                     "co":  4664
+                 },
+                 {
+                     "p":  "tools/yunet.onnx",
+                     "sha":  "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+                     "co":  232589
+                 },
+                 {
+                     "p":  "mau/mau-capcut.json",
+                     "sha":  "e671f2789f3bfbce3130a4b2f244fc47c4cfa6fb5c1a7134028f0ae02315d155",
+                     "co":  17574
+                 },
+                 {
+                     "p":  "mau/mau-mojca.json",
+                     "sha":  "19f89e51f03901538b0f01a6c9c08bf6c889ddc8f161d6f218bfe1ca1e5415e5",
+                     "co":  28537
+                 },
+                 {
+                     "p":  "mau/mau-new-audit.json",
+                     "sha":  "ae3ffb1d905b62da545fa9cecc7e9bee1d27283a673747a115ca600218d2aa44",
+                     "co":  39148
+                 },
+                 {
+                     "p":  "mau/rx-Dumster.json",
+                     "sha":  "747d0c94b6a98a4d2fc214e2d170405ea1e43ab45ad87c764c3a0b7ab6ca4da1",
+                     "co":  23896
+                 },
+                 {
+                     "p":  "mau/rx-Mẫu Cops.json",
+                     "sha":  "8c967e62d2e0739858466d154dc853e394b728d9e820e069007a81031b69a258",
+                     "co":  22906
+                 },
+                 {
+                     "p":  "mau/rx-Mẫu Reaction.json",
+                     "sha":  "3e6d046da9f44eaf373ba98f92eb63acf239cb932beb857577f1479106abe98f",
+                     "co":  25559
+                 },
+                 {
+                     "p":  "mau/rx-New audit.json",
+                     "sha":  "beb34d383d3e6f46558e3dd56a96bdad8b9bfac4d39cc005a08f9c3fbe1c2375",
+                     "co":  38319
+                 },
+                 {
+                     "p":  "mau/rx-Trucker.json",
+                     "sha":  "6920dd6d455cae441fe2f6180ee88a4e6ef7c2d8f642603441202a860a079d04",
+                     "co":  35245
+                 },
+                 {
+                     "p":  "mau/bo-cuc-san/Mojca.json",
+                     "sha":  "9ff16e54716e74503cea058b62f79b837c88aebb26fed35e9c6f6205ce11c94d",
+                     "co":  1230
+                 }
+             ]
+}
