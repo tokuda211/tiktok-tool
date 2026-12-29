@@ -1,12 +1,12 @@
 {
-    "ban":  "2.0.1",
-    "ngay":  "2026-12-27 15:47",
-    "ghi_chu":  "Keyframe: đọc clip bằng CPU mạnh, hết cảnh máy chọn nhầm card đồ họa phụ; nhật ký ghi rõ đang chạy card hay CPU, mỗi khâu mất bao lâu. Thêm nút AI viết tên mới, đổi nhiều tốc độ trong 1 clip. Tải video: lọc theo lượt xem từ … đến …, nút Làm mới danh sách, tự hiện ngày đăng. Tên file chỉ còn tên clip, không còn mã phía sau. Phân tích kênh: tìm video gốc trên YouTube từ clip TikTok. Viral TikTok: thêm Thái Lan, Indonesia.",
+    "ban":  "2.0.2",
+    "ngay":  "2026-12-29 22:54",
+    "ghi_chu":  "Tải video: nhớ clip đã tải ở mọi thư mục, kể cả khi đã xóa clip, quét kênh là clip cũ hiện dòng xám; bôi đen rồi bấm Delete để bỏ khỏi danh sách, Ctrl+Z lấy lại. Theo dõi view: copy ID kênh (bấm đúp, Ctrl+C hoặc chuột phải), nút Cập nhật lại kênh lỗi, bỏ nút Xuất Excel. Keyframe: luôn lật xen kẽ. Phân tích kênh: tìm video gốc YouTube cho cả một kênh TikTok.",
     "file":  [
                  {
                      "p":  "TiktokTool.exe",
-                     "sha":  "d1fbdea369640355ef2b939e47cd964e372a3b31314ddd4a43a6cc11573b54e6",
-                     "co":  718848
+                     "sha":  "e0db6b959b9b064a5ea45de3a72bf6bcf93534a7a08bec657e6ed03ae99a615e",
+                     "co":  740352
                  },
                  {
                      "p":  "cai-thanh-phan.ps1",
@@ -15,8 +15,8 @@
                  },
                  {
                      "p":  "HUONG-DAN.txt",
-                     "sha":  "ac74d7d001b12c9ca0a2b0f4d9010a4550a1d8c1c8edec80a9e47d4e873ecf4f",
-                     "co":  9153
+                     "sha":  "6203b8bc8593b495fea08d1b0ba22db3b982cfb5dbb0d1c177b280b269ea14fd",
+                     "co":  9540
                  },
                  {
                      "p":  "tools/capcut.py",
@@ -110,8 +110,13 @@
                  },
                  {
                      "p":  "tools/tim_goc.py",
-                     "sha":  "f8f03674a768b6d224f7b4ccd9abda271ff65e21ff7f9c6b794859f2942aab11",
-                     "co":  39579
+                     "sha":  "7aede47bb56718e5119bbb41fef7e7f090449a4ecd3303dd9e80792021a1de2a",
+                     "co":  42321
+                 },
+                 {
+                     "p":  "tools/tim_goc_kenh.py",
+                     "sha":  "8aeab2871433c269fbdf50ea417f2c7f4225899ae76ff8adba3582c58a06dbad",
+                     "co":  25624
                  },
                  {
                      "p":  "tools/viral.py",
