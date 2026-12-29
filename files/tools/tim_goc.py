@@ -3,7 +3,7 @@
 # Cach lam: Whisper chep loi clip -> nhat dia danh, co quan -> tim YouTube nhieu cau cung luc -> lay phu de tu dong cua ung vien,
 # so tung cum 4 chu lien nhau ra % khop va phut goc -> so hinh (nhan ra clip bi lat guong). Khong ton tien, khong tai video goc ve.
 # NHE TAY VOI YOUTUBE (24/12 so 160 video moi lan, 14 luong -> ca mang bi YouTube chan 429, anh khong tai duoc video): moi lan toi da 40 + 12 video, 4 luong,
-# 250 video/gio; thay dau hieu chan la dung han, bao ro, 30 phut sau moi cho chay lai. Phu de da lay cat o kho-phu-de: lan sau so ngay tren may, bam lai thi so tiep video chua so.
+# 150 video/gio (28/12: ~190 video trong 1 gio la bi chan, truoc do de 250); thay dau hieu chan la dung han, bao ro, 30 phut sau moi cho chay lai. Phu de da lay cat o kho-phu-de: lan sau so ngay tren may, bam lai thi so tiep video chua so.
 # In "BUOC ...", "PT n", cuoi cung "XONG <thu muc>" (du-lieu.json + so-<id>.jpg) hoac "LOI ...".
 import collections, concurrent.futures as cf, hashlib, json, os, re, subprocess, sys, threading, time
 import numpy as np
@@ -11,7 +11,7 @@ DAY = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, DAY)
 BIN = os.environ.get("TT_BIN") or r"D:\Claude\installers\ffmpeg\ffmpeg-9.1-essentials_build\bin"
 YT = os.path.join(BIN, "yt-dlp.exe") if os.environ.get("TT_BIN") else r"D:\Claude\tai-clip\yt-dlp.exe"
 FF, FP = os.path.join(BIN, "ffmpeg.exe"), os.path.join(BIN, "ffprobe.exe"); SEP = "|~|"
-LENH = [YT]; MOI_LAN, THEM_BAN, LUONG, MOI_GIO, NGHI = 40, 12, 4, 250, 30 * 60; CHAN = threading.Event()
+LENH = [YT]; MOI_LAN, THEM_BAN, LUONG, MOI_GIO, NGHI = 40, 12, 4, 150, 30 * 60; CHAN = threading.Event()
 DAU_CHAN = re.compile(r"HTTP Error 429|Too Many Requests|confirm you.{0,8}not a bot|rate.limited", re.I)
 AN = {"creationflags": 0x08000000} if os.name == "nt" else {}                       # khong nhay cua so den
 CHAC, CO_THE = .25, .12                                                            # do that: video khac khop toi da ~5%, dung nguon >= 60%
@@ -23,17 +23,17 @@ def so(x):
     except (TypeError, ValueError): return None
 def phut(s): s = int(max(0, s)); return "%d:%02d:%02d" % (s // 3600, s // 60 % 60, s % 60) if s >= 3600 else "%d:%02d" % (s // 60, s % 60)
 def chuan(w): return re.sub(r"[^\w']", "", w.lower().replace("’", "'"))
-def yt(args, to=120, het=None, qua=None):
-    """Chay yt-dlp, tra stdout. Bo ngang khi: nhom khac da thay nguon (het), ca luot qua gio (qua), qua to giay, hoac YouTube da chan (CHAN)."""
-    if CHAN.is_set(): return ""
+def yt(args, to=120, het=None, qua=None, canh=True):
+    """Chay yt-dlp, tra stdout. Bo ngang khi: nhom khac da thay nguon (het), ca luot qua gio (qua), qua to giay, hoac YouTube da chan (CHAN). canh=False: goi TikTok, khong lien quan co chan cua YouTube."""
+    if canh and CHAN.is_set(): return ""
     p = subprocess.Popen([*LENH, "--ignore-errors", "--encoding", "utf-8", *args], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="utf-8", errors="replace", **AN); t = time.time()
     while True:
         try: o, e = p.communicate(timeout=.4); break
         except subprocess.TimeoutExpired:
-            if CHAN.is_set() or (het and het.is_set()) or time.time() - t > to or (qua and time.time() > qua):
+            if (canh and CHAN.is_set()) or (het and het.is_set()) or time.time() - t > to or (qua and time.time() > qua):
                 if os.name == "nt": subprocess.run(["taskkill", "/PID", str(p.pid), "/T", "/F"], capture_output=True, **AN)
                 p.kill(); o, e = p.communicate(); break
-    if DAU_CHAN.search(e or ""): CHAN.set()
+    if canh and DAU_CHAN.search(e or ""): CHAN.set()
     return o or ""
 
 def so_tay(ra, them=0, chan=False):
@@ -54,8 +54,7 @@ def lay_clip(c, ra):
     c = c.strip().strip('"')
     if re.match(r"https?://", c, re.I):
         buoc("Tải clip từ link…"); f = SEP.join(["%(id)s", "%(title)s", "%(uploader)s", "%(description).300s"])
-        p = (yt(["--no-playlist", "--no-simulate", "-f", "w*[vcodec!=none][acodec!=none]/w/b", "-o", os.path.join(ra, "clip-%(id)s.%(ext)s"), "--print", f.replace("\n", " "), "--print", "after_move:TEP %(filepath)s", c], 300))
-        if not re.search(r"youtu", c, re.I): CHAN.clear()                    # loi cua TikTok, khong phai YouTube chan
+        p = (yt(["--no-playlist", "--no-simulate", "-f", "w*[vcodec!=none][acodec!=none]/w/b", "-o", os.path.join(ra, "clip-%(id)s.%(ext)s"), "--print", f.replace("\n", " "), "--print", "after_move:TEP %(filepath)s", c], 300, canh=bool(re.search(r"youtu", c, re.I))))
         t = re.search(r"^TEP (.+)$", p, re.M); a = p.split("\nTEP ")[0].split(SEP)
         tep = t.group(1).strip() if t else next((os.path.join(ra, x) for x in os.listdir(ra) if a[0] and x.startswith("clip-" + a[0] + ".") and not x.endswith(".part")), None)
         if len(a) < 4 or not tep: sys.exit("Không tải được clip từ link này (link sai, video riêng tư hoặc bị chặn)")
@@ -103,6 +102,9 @@ CO_QUAN_MY = [("health department", "health environmental hazardous sanitation p
 CO_QUAN_ANH = [("council offices", "council"), ("police station", "police station officer constable"), ("job centre", "job centre benefits"), ("library", "library"), ("industrial estate", "estate factory site unit"), ("security guard", "security guard"), ("magistrates court", "court"), ("hospital", "hospital nhs"), ("test centre", "test driving dvla"), ("police called", "police")]
 THUONG = set("""about above after again against all also always another any anybody anyone anything around asked asking because been before being behind below better between both bring building called came can't cannot come coming could couldn't didn't does doesn't doing don't done down each else even ever every everybody everyone everything explain fine first from front getting give given goes going gonna good gotta great guys happen happened hasn't have haven't having hello help here here's hold just keep kind know known later leave left let's like listen little long look looking made make making many matter maybe mean might mine more morning most much must myself name need needs never next nice nobody nothing number once only other otherwise ourselves outside over people person place please point probably pretty problem question questions quite rather ready really right said same saying says second seen should shouldn't show side since some somebody someone something sorry speak stand standing start started stay still stop story stuff such sure take taken talk talking tell telling thank thanks that that's their them themselves then there there's these they they're they've thing things think this those though through today together told tomorrow took trying turn under understand until very wait walk walking want wanted wants wasn't watch we'll we're we've well were weren't what what's whatever when where where's which while who's whole will with within without won't work working would wouldn't wrong yeah year years yesterday you'll you're you've your yours yourself inside minute minutes couple moment already actually alright anyway believe different exactly guess honest honestly literally obviously basically reason remember somewhere sometimes supposed understand""".split())
 
+# tu ngan hay viet hoa giua cau (28/12: "Now police", "Bay" thanh dia danh, 12/14 cau tim ra rac)
+NGAN = set("now the and but for nor yet so you she he his her him our out off too two one who why how all any are was were has had did does can may not new old get got let put see say way day man men hey huh hmm yep nope well bye hi hello it its if in on at of to do be we me my us or as an a by up go going gonna am is per via next last each both half public private local work office worker workers people audit auditor security guard manager supervisor".split())
+HUONG = set("bay north south east west central center lake river valley park green big grand union port fort mount san santa los las saint st".split())   # le 1 minh thi khong phai ten: phai co chu di kem moi lay ("Bay County", "Green Bay")
 TEN = set("dan daniel sean shawn eric mike michael john johnny james jim jimmy bob robert rob bill william will tom thomas steve steven stephen dave david mark paul peter pete chris christopher matt matthew andrew andy tony anthony joe joseph josh joshua kevin brian ryan scott jeff jeffrey greg gary larry jerry frank fred george henry harry jack jacob jake jason justin kyle luke nick nicholas patrick pat phil philip ray raymond rick richard dick ron ronald russell sam samuel ted tim timothy todd travis tyler victor vince walter wayne zach alex adam aaron ben benjamin brad brandon carl charles charlie chuck craig derek doug douglas ed eddie edward gabe glenn ian ivan keith ken kenneth lee leo louis martin max nathan neil norman oscar owen ralph roger roy simon stan stuart terry amy angela anna anne barbara becky beth betty brenda carol caroline cathy christina cindy claire debbie deborah diane donna emily emma heather helen jane janet jennifer jenny jessica joan julie karen kate kathy katie kelly kim laura linda lisa liz lori lucy maria marie martha mary megan melissa michelle nancy nicole pam patricia rachel rebecca ruth sally sandra sara sarah sharon sheila stephanie sue susan teresa tina tracy vicky wendy".split())
 def dia_danh(W, them=""):
     """Dia danh nghe duoc: ten bang/nuoc, 'Murray Police', 'in Murray'... Ten nguoi (Dan, Sean) bi loai vi khong dung sau gioi tu / truoc 'Police', 'County'."""
@@ -116,7 +118,7 @@ def dia_danh(W, them=""):
             while j + 1 < n and not re.search(r"[.,?!]$", chu[j]) and chu[j + 1][:1].isupper() and chuan(chu[j + 1]) not in KHONG and j - i < 3: j += 1
             cum = [re.sub(r"[^\w'’-]", "", x) for x in chu[i:j + 1]]; loi = [x for x in cum if not re.fullmatch(SAU, x, re.I)]
             sau = chuan(chu[j + 1]) if j + 1 < n and not re.search(r"[.,?!]$", chu[j]) else ""; truoc = chuan(chu[i - 1])
-            if loi and (len(loi) < len(cum) or re.fullmatch(SAU, sau) or truoc in ("in", "near", "of", "at")) and chuan(loi[0]) not in THUONG and chuan(loi[0]) not in TEN: D[" ".join(loi)] += 3 if len(loi) < len(cum) or re.fullmatch(SAU, sau) else 1
+            if loi and (len(loi) < len(cum) or re.fullmatch(SAU, sau) or truoc in ("in", "near", "of", "at")) and chuan(loi[0]) not in THUONG and chuan(loi[0]) not in TEN and chuan(loi[0]) not in NGAN and not (len(cum) == 1 and chuan(cum[0]) in HUONG): D[" ".join(cum if len(loi) == 1 and chuan(loi[0]) in HUONG else loi)] += 3 if len(loi) < len(cum) or re.fullmatch(SAU, sau) else 1
             i = j + 1; continue
         i += 1
     for b in bang: D.pop(b, None)
@@ -174,6 +176,28 @@ def ca_kenh(goi, U):
             for x in K.values(): x["kenh_url"] = x["kenh_url"] or v["kenh_url"]; U.setdefault(x["id"], x)["diem"] += 4
             return v["kenh"]
     return ""
+
+# so nho: kenh TikTok nay cat tu kenh YouTube nao (nguon-kenh.json). Lan sau tim thang o do.
+def _khoa_kenh(k): return re.sub(r"^@", "", (k or "").strip().lower())
+def nguon_doc(ra, kenh):
+    """-> [{kenh, url, clip: [ma clip da trung]}], kenh trung nhieu nhat dung dau"""
+    try: J = json.load(open(os.path.join(ra, "nguon-kenh.json"), encoding="utf-8"))
+    except (OSError, ValueError): return []
+    return sorted(J.get(_khoa_kenh(kenh), []) if _khoa_kenh(kenh) else [], key=lambda x: -len(x["clip"]))
+def nguon_ghi(ra, kenh, v, clip):
+    k = _khoa_kenh(kenh); f = os.path.join(ra, "nguon-kenh.json")
+    if not k or not v.get("kenh_url") or not clip: return
+    try: J = json.load(open(f, encoding="utf-8"))
+    except (OSError, ValueError): J = {}
+    L = J.setdefault(k, []); x = next((x for x in L if x["url"] == v["kenh_url"]), None)
+    if not x: x = dict(kenh=v["kenh"], url=v["kenh_url"], clip=[]); L.append(x)
+    if clip not in x["clip"]: x["clip"] = (x["clip"] + [clip])[-200:]
+    json.dump(J, open(f + ".tam", "w", encoding="utf-8"), ensure_ascii=False, indent=1); os.replace(f + ".tam", f)
+def ds_kenh(url, ten="", n=300):
+    """n video moi nhat cua 1 kenh YouTube -> {id: video}"""
+    K = {}; doc_ds(yt(["--flat-playlist", "--playlist-end", str(n), "--print", MAU_DS, url.rstrip("/") + "/videos"], 90), K, ten)
+    for x in K.values(): x["kenh_url"] = x["kenh_url"] or url
+    return K
 
 # ------------------------------------------------------------------ so loi
 def doc_phu_de(f):
@@ -324,7 +348,10 @@ def main():
         if not duoc: sys.exit("Một tiếng qua đã so %d video. Nghỉ một lúc rồi bấm lại để YouTube không chặn mạng nhà mình." % n_gio)
         U = tim(Q); dung_vi_chan(ra)
         if not U: sys.exit("YouTube không trả về video nào. Kiểm tra mạng, hoặc gõ thêm vào ô Gợi ý rồi bấm lại.")
-        ten_kenh = ca_kenh(goi, U); dung_vi_chan(ra); U.pop(cid, None); roi = {v["id"] for v in da}; chu_c = tach(" ".join(w for w, _ in collections.Counter(w for _, w in C if len(w) > 3 and w not in THUONG or w.isdigit()).most_common(120)))
+        ten_kenh = ca_kenh(goi, U); dung_vi_chan(ra)
+        for g in [] if ten_kenh else nguon_doc(ra, kenh)[:1]:                 # kenh TikTok nay da biet nguon: them video cua kenh nguon vao dien ung vien
+            for x in ds_kenh(g["url"], g["kenh"]).values(): U.setdefault(x["id"], x)["diem"] += 2
+        dung_vi_chan(ra); U.pop(cid, None); roi = {v["id"] for v in da}; chu_c = tach(" ".join(w for w, _ in collections.Counter(w for _, w in C if len(w) > 3 and w not in THUONG or w.isdigit()).most_common(120)))
         L = [v for v in U.values() if v["dai"] and v["dai"] >= toi_thieu and v["id"] not in roi]
         for v in L:
             x = (v["tieu_de"] + " " + v["mo"]).lower(); w = tach(v["tieu_de"]); v["diem"] += 3 * sum(y in x for y in noi) + 1.2 * len(tach(tieu) & w) + 1.2 * min(5, len(chu_c & w))
@@ -350,7 +377,7 @@ def main():
         if K: lat = sum(K) * 2 > len(K)
         goc = min(chac, key=lambda v: (v.get("ngay") or "9", -(v["dai"] or 0))); dn = max(chac, key=lambda v: v["dai"] or 0)
         for v in chac: v["loai"] = "BẢN GỐC (đăng sớm nhất" + (", dài nhất)" if v is dn else ")") if v is goc else "Bản đăng lại / cắt lại"
-        R.sort(key=lambda v: (v is not goc, -v["khop"]))
+        R.sort(key=lambda v: (v is not goc, -v["khop"])); nguon_ghi(ra, kenh, goc, cid)
     for v in R: v.setdefault("loai", "Có thể, chưa chắc")
     nn = lambda s: s[6:8] + "/" + s[4:6] + "/" + s[:4] if s and len(s) == 8 else "?"
     if chac:
