@@ -64,12 +64,15 @@ CẮT CLIP: kéo clip vào, đặt "Mỗi part dài" bao nhiêu, bấm BẮT Đ�
 
 TẢI VIDEO: dán link video, playlist, kênh YouTube hoặc kênh TikTok →
   KIỂM TRA LINK → tích video → TẢI. Lỗi tải thì bấm "Cập nhật yt-dlp".
+  Tool nhớ clip đã tải ở mọi thư mục, kể cả khi đã xóa clip: dòng xám =
+  đã tải trước đó. Sổ nhớ là tệp da-tai-chung.txt cạnh tool, đừng xóa.
   Bị đòi đăng nhập thì chọn file cookies.txt.
   "Lượt xem từ … đến …": chỉ lấy video trong khoảng view đó, gõ 50k, 1tr
   hoặc 50000 đều được, để trống là không giới hạn. Gõ số xong bảng tự lọc và
   tích lại, không cần quét lại kênh. "LÀM MỚI DANH SÁCH": lọc lại bằng tay.
   Muốn lấy đúng N video nhiều view nhất thì chọn "video nhiều view nhất"
   trước khi bấm KIỂM TRA LINK, để tool quét hết kênh.
+  Bỏ bớt video khỏi bảng: bôi đen các dòng rồi bấm Delete, lỡ tay thì Ctrl+Z.
   Chuột phải vào 1 video → "Tìm video gốc trên YouTube".
 
 LỌC ĐOẠN HAY: thêm clip dài → chọn Chủ đề (hoặc "Tự nhận") và cách lọc →
@@ -102,7 +105,7 @@ RADAR → VIRAL TIKTOK: tìm video TikTok nhiều view (cần Google Chrome).
 KEYFRAME: thêm clip → chọn Xuất dự án CapCut hoặc File MP4 → TẠO KEYFRAME.
   Máy tự dò mặt rồi phóng to, thu nhỏ, trượt khung 4:5 theo người. Mặt xa
   zoom mạnh, mặt gần zoom nhẹ (chỉnh ở "Mặt sau zoom chiếm" và "Zoom tối đa",
-  tăng thì tăng cả hai). Clip có sẵn chữ thì tắt "Lật xen kẽ".
+  tăng thì tăng cả hai). Hình luôn lật xen kẽ.
   "Thư mục làm việc": chọn 1 lần, tool tự tạo chỗ lưu MP4 và chỗ để clip gốc.
   Xong mỗi clip, nhật ký ghi "chạy bằng card …" hay "CPU" và mỗi khâu mất
   bao nhiêu giây. Thấy chậm thì chụp dòng đó gửi lại.
@@ -119,9 +122,11 @@ THEO DÕI VIEW: theo dõi view 10 video mới nhất của các kênh TikTok
     xóa kênh). Gom kênh: giữ Ctrl/Shift chọn nhiều kênh → chuột phải →
     "Chuyển … kênh vào nhóm".
   - "CẬP NHẬT TẤT CẢ" lấy lại số mọi kênh; "Cập nhật kênh đã chọn" chỉ kênh
-    đang chọn. Cột +View = view tăng so với lần cập nhật trước.
+    đang chọn; "Cập nhật lại kênh lỗi" chỉ những kênh đang báo lỗi.
+    Cột +View = view tăng so với lần cập nhật trước.
+  - Copy ID kênh: bấm đúp vào kênh, hoặc chọn nhiều kênh rồi Ctrl+C; chuột phải
+    còn copy được @ID và link kênh.
   - Bấm đúp video để mở; chuột phải để xem lịch sử view, copy link.
-  - "Xuất Excel" xuất nhóm đang mở (Tổng hợp, mỗi kênh 1 sheet, Lịch sử).
   - View là số TikTok công khai, đã làm tròn như trong app (538.3K → 538.300).
   - Dữ liệu lưu ở theo-doi-view.json cạnh tool.
 
